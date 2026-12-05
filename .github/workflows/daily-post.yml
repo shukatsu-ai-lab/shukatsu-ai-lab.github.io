@@ -1,0 +1,33 @@
+name: Daily Post
+on:
+  schedule:
+    - cron: "30 23 * * *"   # 每日 UTC 23:30 = 东京次日 08:30
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish one draft
+        id: pub
+        run: |
+          out=$(python .github/scripts/publish.py)
+          echo "$out"
+          echo "result=$out" >> "$GITHUB_OUTPUT"
+      - name: Commit & push
+        if: ${{ startsWith(steps.pub.outputs.result, 'PUBLISHED') }}
+        run: |
+          git config user.name "shukatsu-bot"
+          git config user.email "shukatsu-ai-lab@users.noreply.github.com"
+          git add posts/ index.html sitemap.xml drafts/
+          slug=$(echo "${{ steps.pub.outputs.result }}" | sed -n 's/.*slug=\([^ ]*\).*/\1/p')
+          git commit -m "Add post: ${slug}"
+          git push
