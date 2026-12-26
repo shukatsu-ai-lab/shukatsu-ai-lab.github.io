@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>就活選考スケジュール＆留学生ビザ期限逆算プランナー（無料・登録不要）｜aijpjobs</title>
+<meta name="description" content="2027卒／2028卒／中途・既卒の卒業年度に合わせた就活選考マイルストーンと、在留期限からの3ヶ月前逆算プランナー。企業ごとの選考フェーズ・締切をブラウザ内に保存し、.ics カレンダーで書き出せます。登録不要・外部送信ゼロ。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://shukatsu-ai-lab.github.io/ja-utils/shukatsu-schedule-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aijpjobs 就活ユーティリティ">
+<meta property="og:title" content="就活選考スケジュール＆留学生ビザ期限逆算プランナー（無料・登録不要）">
+<meta property="og:description" content="選考マイルストーンと在留資格変更申請（3ヶ月前）の目安を逆算。企業カード管理と .ics カレンダー書き出しに対応。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://shukatsu-ai-lab.github.io/ja-utils/shukatsu-schedule-planner.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f9d8a'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3Ea%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#182038;--muted:#5b6783;--brand:#0f9d8a;--brand-dark:#0b7d6e;--blue:#2f5bff;--line:#e2e8f2;--warn:#d98a00;--bad:#d23f4f;--shadow:0 8px 26px rgba(30,45,90,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,-apple-system,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;text-decoration:none;color:var(--ink);font-size:.98rem}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+.back{font-size:.84rem;text-decoration:none;color:var(--muted);white-space:nowrap}
+.back:hover{color:var(--brand)}
+.hero{padding:32px 0 20px}
+h1{margin:0 0 8px;font-size:clamp(1.45rem,4vw,2.05rem);line-height:1.4}
+.sub{margin:0;color:var(--muted);font-size:.93rem}
+.privacy{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#e5f7f2;color:#0b6b5f;border:1px solid #b7e6db;border-radius:10px;padding:9px 15px;font-size:.84rem;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px}
+.panel h2{margin:0 0 4px;font-size:1.1rem}
+.panel-hint{margin:0 0 14px;color:var(--muted);font-size:.84rem}
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px;min-width:170px}
+.field label{font-size:.82rem;font-weight:700;color:#3c4a6e}
+.field input,.field select,.field textarea{font:inherit;font-size:.92rem;border:1px solid #cdd6ec;border-radius:9px;padding:9px 11px;background:#fdfdff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #a9e2d6;border-color:var(--brand)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{border:1px solid var(--line);background:#f7f9fe;color:#3a4770;border-radius:999px;padding:7px 16px;font-size:.86rem;font-weight:700;cursor:pointer;transition:.15s}
+.pill.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
+.milestones{display:flex;flex-direction:column;gap:9px}
+.ms{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fcfdff}
+.ms-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none}
+.ms.past .ms-dot{background:#b9c3d8}
+.ms-main{flex:1;min-width:0}
+.ms-name{font-weight:700;font-size:.92rem}
+.ms-date{font-size:.78rem;color:var(--muted)}
+.ms-days{font-size:.8rem;font-weight:800;white-space:nowrap;padding:3px 9px;border-radius:999px;background:#e8f8f4;color:#0b6b5f}
+.ms.past .ms-days{background:#eef1f7;color:#7b879f}
+.ms.soon .ms-days{background:#fff2df;color:#b56b00}
+.ms.over .ms-days{background:#ffecee;color:var(--bad)}
+.visa-box{border:1px solid #bfe7df;background:#f1fbf8;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.visa-box h3{margin:0 0 6px;font-size:.96rem}
+.visa-status{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:#d6f3ea;color:#0b6b5f;margin-bottom:8px}
+.visa-status.warn{background:#ffefd6;color:#a96800}
+.visa-status.bad{background:#ffdfe3;color:#b42535}
+.visa-rows{display:flex;flex-direction:column;gap:5px;font-size:.85rem}
+.visa-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #ccebe3;padding-bottom:4px}
+.visa-row:last-child{border-bottom:none;padding-bottom:0}
+.visa-row b{font-variant-numeric:tabular-nums}
+.legal{font-size:.78rem;color:#4e6b66;margin:10px 0 0;line-height:1.65}
+.btn{font:inherit;cursor:pointer;border-radius:9px;border:1px solid transparent;padding:10px 16px;font-size:.88rem;font-weight:700;transition:.15s;text-decoration:none;display:inline-flex;align-items:center}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#2346cc}
+.btn-line{background:#fff;color:var(--brand);border-color:#a9ded4}
+.btn-line:hover{background:#eef9f6}
+.btn-muted{background:#f1f4fb;color:#4b5878;border-color:var(--line)}
+.btn-danger{background:#fff;color:var(--bad);border-color:#f5c6ce}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-grid .full{grid-column:1/-1}
+.cards{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fcfdff}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.card-name{font-weight:800;font-size:1rem}
+.stars{color:#f0a500;letter-spacing:.08em;font-size:.85rem}
+.phase{font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:6px;background:#eaf0ff;color:#2f5bff}
+.phase.done{background:#e5f7f0;color:#0b6b5f}
+.phase.out{background:#eef1f7;color:#6b7690}
+.card-meta{font-size:.82rem;color:var(--muted);margin-top:4px}
+.card-memo{margin:6px 0 0;font-size:.85rem;color:#465374;white-space:pre-wrap}
+.card-actions{display:flex;gap:7px;margin-top:10px}
+.card-actions button{padding:5px 11px;font-size:.78rem}
+.empty{border:1px dashed #c4d7e4;background:#f7fbfe;border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:.88rem}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:.93rem}
+.faq p{margin:8px 0 0;color:var(--muted);font-size:.87rem}
+footer{padding:24px 0 36px;color:var(--muted);font-size:.8rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#182038;color:#fff;padding:9px 18px;border-radius:999px;font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+.toast.show{opacity:1}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.panel{padding:16px}.form-grid{grid-template-columns:1fr}.field{min-width:0;width:100%}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "就活選考スケジュール＆留学生ビザ期限逆算プランナー（無料・登録不要）",
+  "url": "https://shukatsu-ai-lab.github.io/ja-utils/shukatsu-schedule-planner.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "JavaScript 対応ブラウザ",
+  "description": "卒業年度別の就活選考マイルストーンと、留学生の在留期限から3ヶ月前を逆算する申請目安を表示。企業ごとの選考カード管理、localStorage 保存、.ics カレンダー書き出しが可能な無料ツール。",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+  "featureList": ["2027卒／2028卒／中途・既卒の選考マイルストーン", "在留期限からの3ヶ月前逆算カウントダウン", "企業ごとの志望度・フェーズ・締切・メモ管理", "ブラウザ内 localStorage 保存", "Google Calendar／Apple Calendar 対応 .ics 書き出し", "外部送信ゼロ"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "入力した企業名や締切日はどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "ブラウザの localStorage のみに保存されます。サーバーへの送信、アカウント登録、トラッキングはありません。別の端末やブラウザではデータは共有されません。"}},
+    {"@type": "Question", "name": "ビザ期限の「3ヶ月前」は何を意味しますか？", "acceptedAnswer": {"@type": "Answer", "text": "在留資格『技術・人文知識・国際業務』等への変更申請は、在留期限の3ヶ月前から申請可能なことを目安にした日付です。審査期間は個別事情により異なるため、余裕を持って準備し、最新の入管庁案内をご確認ください。"}},
+    {"@type": "Question", "name": "書き出した .ics ファイルはどこで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Google カレンダー、Apple カレンダー、Outlook など、iCalendar (.ics) に対応したカレンダーへインポートできます。選考マイルストーン、ビザ関連の目安日、企業ごとの締切日が終日予定として登録されます。"}},
+    {"@type": "Question", "name": "卒業年度の日程は自分で変更できますか？", "acceptedAnswer": {"@type": "Answer", "text": "マイルストーンは標準的な就活スケジュールの目安です。個別の企業締切は「企業カード」で自由に追加・編集でき、そちらも .ics に含まれます。"}}
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="logo" href="./index.html"><span class="logo-mark">a</span><span>aijpjobs 就活ユーティリティ</span></a>
+    <a class="back" href="./index.html">← ツール一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>就活選考スケジュール＆留学生ビザ期限逆算プランナー</h1>
+    <p class="sub">卒業年度ごとの選考マイルストーンと、在留期限から逆算した申請目安をひと目で。企業ごとの選考状況を記録して、締切をカレンダーにまとめて書き出せます。</p>
+    <div class="privacy"><span aria-hidden="true">🔒</span> データはブラウザ内のみに保存・外部送信ゼロ（登録不要）</div>
+  </section>
+
+  <section class="panel" aria-labelledby="setup-title">
+    <h2 id="setup-title">1. 卒業トラックと在留期限を設定</h2>
+    <p class="panel-hint">設定は自動でブラウザ内に保存されます。在留期限は留学生の方のみ入力してください。</p>
+    <div class="pills" id="trackPills" role="tablist" aria-label="卒業トラック選択"></div>
+    <div class="controls">
+      <div class="field">
+        <label for="visaInput">在留期限（任意・留学生向け）</label>
+        <input type="date" id="visaInput">
+      </div>
+      <div class="btnrow">
+        <button type="button" class="btn btn-blue" id="exportIcs">締切を .ics で書き出す</button>
+        <button type="button" class="btn btn-danger" id="resetAll">保存データを全消去</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel" aria-labelledby="ms-title">
+      <h2 id="ms-title">2. 選考マイルストーン（目安）</h2>
+      <p class="panel-hint" id="trackNote"></p>
+      <div class="milestones" id="milestones"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="visa-title">
+      <h2 id="visa-title">3. ビザ期限逆算カウントダウン</h2>
+      <p class="panel-hint">在留期限を入力すると、変更申請の目安となる日付を自動計算します。</p>
+      <div id="visaResult"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="cards-title">
+    <h2 id="cards-title">4. 企業ごとの選考カード</h2>
+    <p class="panel-hint">志望度・現在フェーズ・次回締切・メモを記録できます。入力内容はこの端末のブラウザにのみ保存されます。</p>
+    <form id="cardForm">
+      <input type="hidden" id="cardId">
+      <div class="form-grid">
+        <div class="field">
+          <label for="companyName">企業名 *</label>
+          <input type="text" id="companyName" maxlength="80" placeholder="例：株式会社○○○○" required>
+        </div>
+        <div class="field">
+          <label for="motivation">志望度</label>
+          <select id="motivation">
+            <option value="3">★★★ 第一志望</option>
+            <option value="2">★★ 有力候補</option>
+            <option value="1">★ 興味あり</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="phase">現在フェーズ</label>
+          <select id="phase"></select>
+        </div>
+        <div class="field">
+          <label for="deadline">次回締切日（任意）</label>
+          <input type="date" id="deadline">
+        </div>
+        <div class="field full">
+          <label for="memo">メモ（任意）</label>
+          <textarea id="memo" rows="2" maxlength="500" placeholder="例：面接官名、提出書類、準備しておきたい質問など"></textarea>
+        </div>
+      </div>
+      <div class="btnrow" style="margin-top:12px">
+        <button type="submit" class="btn btn-primary" id="submitBtn">企業カードを追加</button>
+        <button type="button" class="btn btn-muted" id="cancelEdit" style="display:none">編集をキャンセル</button>
+      </div>
+    </form>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="cta-title">
+    <h2 id="cta-title">ES対策もあわせて進めましょう</h2>
+    <p class="panel-hint" style="margin-bottom:12px">選考日程を組みながら、エントリーシートの添削もご利用いただけます。</p>
+    <div class="btnrow">
+      <a class="btn btn-line" href="https://www.aijpjobs.com/ja/tools/es?utm_source=tools_hub&amp;utm_medium=web&amp;utm_campaign=ja_utils" rel="noopener">ES 添削ツールを見る →</a>
+    </div>
+  </section>
+
+  <section class="panel faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">よくあるご質問</h2>
+    <details><summary>入力データはどこに保存されますか？</summary><p>お使いのブラウザの localStorage のみです。外部サーバーへの送信やアカウント登録は一切ありません。「保存データを全消去」でいつでも削除できます。</p></details>
+    <details><summary>在留資格変更申請の「3ヶ月前」は正確な期限ですか？</summary><p>出入国在留管理庁の案内では、在留期限の3ヶ月前から更新・変更申請が可能とされています。これは目安であり、審査状況や個別の在留資格により対応が異なる場合があります。必ず最新の公式情報をご確認ください。</p></details>
+    <details><summary>.ics ファイルの使い方を教えてください</summary><p>「締切を .ics で書き出す」を押すとファイルがダウンロードされます。Google カレンダーなら「設定 → 予定をインポート」、Apple カレンダーならファイルを開くことで終日予定として追加できます。</p></details>
+    <details><summary>別のスマホやPCとデータを同期できますか？</summary><p>本ツールは外部送信ゼロのため、端末間の自動同期はありません。必要に応じて各端末で入力してください。</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© aijpjobs 就活ユーティリティ ｜ データは端末内のみ・外部送信ゼロ</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+var STORE_KEY = 'aijpjobs.shukatsu.planner.v1';
+var PHASES = ['興味','ES準備','ES提出','Webテスト','一次','二次','最終','内定','辞退'];
+var TRACKS = [
+  {id:'2027', label:'2027卒', base:'fixed', start:'2026-06-01', note:'2027年3月卒業見込みの方の標準的な就活スケジュール目安です。'},
+  {id:'2028', label:'2028卒', base:'fixed', start:'2027-06-01', note:'2028年3月卒業見込みの方の標準的な就活スケジュール目安です。'},
+  {id:'mid', label:'中途・既卒', base:'today', start:null, note:'今日を起点に、応募から内定承諾までの標準的な進行を目安として算出します。'}
+];
+var OFFSETS = [
+  {key:'es', name:'ES開始・企業リサーチ', days:0},
+  {key:'messe', name:'説明会／インターン', days:14},
+  {key:'web', name:'Webテスト・SPI対策', days:90},
+  {key:'first', name:'一次面接', days:130},
+  {key:'second', name:'二次面接', days:165},
+  {key:'final', name:'最終面接', days:200},
+  {key:'offer', name:'内定承諾・意思決定', days:255}
+];
+var MID_OFFSETS = [
+  {key:'es', name:'ES開始・企業リサーチ', days:0},
+  {key:'messe', name:'説明会／インターン', days:14},
+  {key:'web', name:'Webテスト・SPI対策', days:30},
+  {key:'first', name:'一次面接', days:45},
+  {key:'second', name:'二次面接', days:60},
+  {key:'final', name:'最終面接', days:75},
+  {key:'offer', name:'内定承諾・意思決定', days:90}
+];
+
+var state = {track:'2027', visa:'', cards:[]};
+var toastTimer = null;
+
+function pad(n){return n < 10 ? '0' + n : String(n);}
+function parseDate(s){
+  if(!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  var p = s.split('-').map(Number);
+  var d = new Date(p[0], p[1]-1, p[2]);
+  if(d.getFullYear() !== p[0] || d.getMonth() !== p[1]-1 || d.getDate() !== p[2]) return null;
+  return d;
+}
+function ymd(d){return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());}
+function addDays(d, n){var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x;}
+function addMonths(d, n){
+  var y = d.getFullYear(), m = d.getMonth() + n, day = d.getDate();
+  var last = new Date(y, m + 1, 0).getDate();
+  return new Date(y, m, Math.min(day, last));
+}
+function dayDiff(a, b){
+  return Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 86400000);
+}
+function today(){var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate());}
+function jpDate(d){return (d.getMonth()+1) + '月' + d.getDate() + '日（' + '日月火水木金土'.charAt(d.getDay()) + '）';}
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+}
+function toast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){el.classList.remove('show');}, 1900);
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    var obj = JSON.parse(raw);
+    if(obj && typeof obj === 'object'){
+      if(TRACKS.some(function(t){return t.id === obj.track;})) state.track = obj.track;
+      if(typeof obj.visa === 'string' && (/^\d{4}-\d{2}-\d{2}$/.test(obj.visa) || obj.visa === '')) state.visa = obj.visa;
+      if(Array.isArray(obj.cards)){
+        state.cards = obj.cards.filter(function(c){return c && typeof c.name === 'string';}).map(function(c){
+          return {
+            id: String(c.id || uid()),
+            name: c.name.slice(0, 80),
+            motivation: Math.min(3, Math.max(1, parseInt(c.motivation, 10) || 1)),
+            phase: PHASES.indexOf(c.phase) >= 0 ? c.phase : '興味',
+            deadline: (typeof c.deadline === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.deadline)) ? c.deadline : '',
+            memo: String(c.memo || '').slice(0, 500)
+          };
+        });
+      }
+    }
+  }catch(e){/* 破損時は初期状態を使用 */}
+}
+function save(){
+  try{localStorage.setItem(STORE_KEY, JSON.stringify(state));}
+  catch(e){toast('ブラウザの保存領域に書き込めませんでした');}
+}
+function uid(){return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);}
+
+function getTrack(){return TRACKS.filter(function(t){return t.id === state.track;})[0] || TRACKS[0];}
+function getMilestones(){
+  var track = getTrack();
+  var base = track.base === 'today' ? today() : parseDate(track.start);
+  var defs = track.base === 'today' ? MID_OFFSETS : OFFSETS;
+  return defs.map(function(d){return {key:d.key, name:d.name, date:addDays(base, d.days)};});
+}
+function getVisaInfo(){
+  var exp = parseDate(state.visa);
+  if(!exp) return null;
+  var now = today();
+  var applyBy = addMonths(exp, -3);
+  var prepare = addMonths(exp, -4);
+  var warn = addMonths(exp, -2);
+  return {
+    expiry: exp,
+    applyBy: applyBy,
+    prepare: prepare,
+    warn: warn,
+    daysLeft: dayDiff(exp, now),
+    daysToApply: dayDiff(applyBy, now)
+  };
+}
+function daysBadge(date, now){
+  var diff = dayDiff(date, now);
+  var cls = 'ms-days', text;
+  if(diff < 0){cls += ' past'; text = Math.abs(diff) + '日前（経過）';}
+  else if(diff === 0){cls += ' soon'; text = '本日';}
+  else if(diff <= 14){cls += ' soon'; text = 'あと' + diff + '日';}
+  else {text = 'あと' + diff + '日';}
+  return {cls:cls, text:text, diff:diff};
+}
+function renderTracks(){
+  var el = document.getElementById('trackPills');
+  el.innerHTML = '';
+  TRACKS.forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill' + (state.track === t.id ? ' active' : '');
+    b.textContent = t.label;
+    b.addEventListener('click', function(){state.track = t.id; save(); renderAll();});
+    el.appendChild(b);
+  });
+  document.getElementById('trackNote').textContent = getTrack().note;
+}
+function renderMilestones(){
+  var now = today();
+  var el = document.getElementById('milestones');
+  el.innerHTML = '';
+  getMilestones().forEach(function(m){
+    var b = daysBadge(m.date, now);
+    var row = document.createElement('div');
+    row.className = 'ms' + (b.diff < 0 ? ' past' : (b.diff <= 14 ? ' soon' : ''));
+    row.innerHTML = '<span class="ms-dot" aria-hidden="true"></span>' +
+      '<div class="ms-main"><div class="ms-name">' + escapeHTML(m.name) + '</div>' +
+      '<div class="ms-date">' + ymd(m.date) + ' ／ ' + jpDate(m.date) + '</div></div>' +
+      '<span class="' + b.cls + '">' + b.text + '</span>';
+    el.appendChild(row);
+  });
+}
+function renderVisa(){
+  var el = document.getElementById('visaResult');
+  var v = getVisaInfo();
+  if(!v){
+    el.innerHTML = '<div class="empty">在留期限を入力すると、3ヶ月前の変更申請目安・準備開始日・残り日数を表示します。</div>';
+    return;
+  }
+  var statusCls = '', statusText;
+  if(v.daysLeft < 0){statusCls = 'bad'; statusText = '在留期限を過ぎています';}
+  else if(v.daysToApply < 0){statusCls = 'bad'; statusText = '申請目安を過ぎています・至急確認';}
+  else if(v.daysToApply <= 30){statusCls = 'warn'; statusText = '申請準備の時期です';}
+  else if(v.daysToApply <= 90){statusCls = 'warn'; statusText = '準備を始めましょう';}
+  else {statusText = '余裕があります';}
+  el.innerHTML =
+    '<div class="visa-box">' +
+      '<span class="visa-status ' + statusCls + '">' + statusText + '</span>' +
+      '<div class="visa-rows">' +
+        '<div class="visa-row"><span>在留期限まで</span><b>' + v.daysLeft + ' 日</b></div>' +
+        '<div class="visa-row"><span>変更申請目安（3ヶ月前）<br><small>' + ymd(v.applyBy) + '</small></span><b>' + (v.daysToApply >= 0 ? 'あと' + v.daysToApply + '日' : Math.abs(v.daysToApply) + '日経過') + '</b></div>' +
+        '<div class="visa-row"><span>準備開始目安（4ヶ月前）</span><b>' + ymd(v.prepare) + '</b></div>' +
+        '<div class="visa-row"><span>警戒ライン（2ヶ月前）</span><b>' + ymd(v.warn) + '</b></div>' +
+      '</div>' +
+      '<p class="legal">※ 在留資格「技術・人文知識・国際業務」等への変更申請は、在留期限の3ヶ月前から申請可能とされるのが目安です。審査には時間を要する場合があるため、最新の出入国在留管理庁の公式案内をご確認のうえ、余裕を持って手続きしてください。</p>' +
+    '</div>';
+}
+function sortedCards(){
+  return state.cards.slice().sort(function(a,b){
+    if(a.deadline && b.deadline && a.deadline !== b.deadline) return a.deadline < b.deadline ? -1 : 1;
+    if(a.deadline && !b.deadline) return -1;
+    if(!a.deadline && b.deadline) return 1;
+    if(a.motivation !== b.motivation) return b.motivation - a.motivation;
+    return a.name.localeCompare(b.name, 'ja');
+  });
+}
+function renderCards(){
+  var el = document.getElementById('cards');
+  el.innerHTML = '';
+  var list = sortedCards();
+  if(!list.length){
+    el.innerHTML = '<div class="empty">まだ企業カードがありません。上のフォームから追加してください。</div>';
+    return;
+  }
+  var now = today();
+  list.forEach(function(c){
+    var d = parseDate(c.deadline);
+    var phaseCls = c.phase === '内定' ? ' done' : (c.phase === '辞退' ? ' out' : '');
+    var deadlineHTML = '締切：未設定';
+    if(d){
+      var b = daysBadge(d, now);
+      deadlineHTML = '締切：' + ymd(d) + '（' + b.text + '）';
+    }
+    var div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML =
+      '<div class="card-head">' +
+        '<span class="card-name">' + escapeHTML(c.name) + '</span>' +
+        '<span class="stars" aria-label="志望度 ' + c.motivation + '">' + '★'.repeat(c.motivation) + '</span>' +
+        '<span class="phase' + phaseCls + '">' + escapeHTML(c.phase) + '</span>' +
+      '</div>' +
+      '<div class="card-meta">' + escapeHTML(deadlineHTML) + '</div>' +
+      (c.memo ? '<p class="card-memo">' + escapeHTML(c.memo) + '</p>' : '') +
+      '<div class="card-actions">' +
+        '<button type="button" class="btn btn-line" data-act="edit">編集</button>' +
+        '<button type="button" class="btn btn-danger" data-act="delete">削除</button>' +
+      '</div>';
+    div.querySelector('[data-act="edit"]').addEventListener('click', function(){startEdit(c.id);});
+    div.querySelector('[data-act="delete"]').addEventListener('click', function(){
+      if(!confirm('「' + c.name + '」を削除しますか？')) return;
+      state.cards = state.cards.filter(function(x){return x.id !== c.id;});
+      save(); renderCards(); toast('削除しました');
+    });
+    el.appendChild(div);
+  });
+}
+function renderAll(){
+  renderTracks();
+  document.getElementById('visaInput').value = state.visa;
+  renderMilestones();
+  renderVisa();
+  renderCards();
+}
+function startEdit(id){
+  var c = state.cards.filter(function(x){return x.id === id;})[0];
+  if(!c) return;
+  document.getElementById('cardId').value = c.id;
+  document.getElementById('companyName').value = c.name;
+  document.getElementById('motivation').value = String(c.motivation);
+  document.getElementById('phase').value = c.phase;
+  document.getElementById('deadline').value = c.deadline;
+  document.getElementById('memo').value = c.memo;
+  document.getElementById('submitBtn').textContent = '変更を保存';
+  document.getElementById('cancelEdit').style.display = 'inline-block';
+  document.getElementById('companyName').focus();
+  document.getElementById('cardForm').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function endEdit(){
+  document.getElementById('cardForm').reset();
+  document.getElementById('cardId').value = '';
+  document.getElementById('motivation').value = '2';
+  document.getElementById('phase').value = '興味';
+  document.getElementById('submitBtn').textContent = '企業カードを追加';
+  document.getElementById('cancelEdit').style.display = 'none';
+}
+
+/* ---- iCalendar (.ics) 書き出し ---- */
+function icsEscape(s){
+  return String(s).replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+}
+function icsFold(line){
+  var encoder = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+  var bytes = function(s){return encoder ? encoder.encode(s).length : s.length;};
+  var out = '', cur = '', curBytes = 0;
+  for(var i=0;i<line.length;i++){
+    var ch = line.charAt(i), b = bytes(ch);
+    if(curBytes + b > 73){out += cur + '\r\n '; cur = ch; curBytes = 1 + b;}
+    else {cur += ch; curBytes += b;}
+  }
+  return out + cur;
+}
+function icsDateTimeUTC(d){
+  return d.getUTCFullYear() + pad(d.getUTCMonth()+1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+}
+function icsDate(d){return d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate());}
+function buildIcs(){
+  var events = [];
+  var nowStamp = icsDateTimeUTC(new Date());
+  var trackLabel = getTrack().label;
+  function add(key, date, summary, desc, cat){
+    if(!date) return;
+    events.push([
+      'BEGIN:VEVENT',
+      'UID:aijpjobs-' + key + '-' + icsDate(date) + '@shukatsu-planner.local',
+      'DTSTAMP:' + nowStamp,
+      'DTSTART;VALUE=DATE:' + icsDate(date),
+      'SUMMARY:' + icsEscape(summary),
+      'DESCRIPTION:' + icsEscape(desc),
+      'CATEGORIES:' + icsEscape(cat),
+      'STATUS:CONFIRMED',
+      'END:VEVENT'
+    ].join('\r\n'));
+  }
+  getMilestones().forEach(function(m){
+    add('ms-' + m.key, m.date, '【就活】' + m.name, trackLabel + ' の就活スケジュール目安（aijpjobs プランナー）', '就活');
+  });
+  var v = getVisaInfo();
+  if(v){
+    add('visa-prepare', v.prepare, '【ビザ】在留資格変更の準備開始（4ヶ月前）', '在留期限 ' + ymd(v.expiry) + ' の4ヶ月前目安。必要書類の確認を始めましょう。', 'ビザ');
+    add('visa-apply', v.applyBy, '【ビザ】在留資格変更申請目安（3ヶ月前）', '在留期限 ' + ymd(v.expiry) + ' の3ヶ月前目安。入管庁の最新案内をご確認のうえ申請してください。', 'ビザ');
+    add('visa-warn', v.warn, '【ビザ】在留期限2ヶ月前・警戒ライン', '在留期限 ' + ymd(v.expiry) + ' まで2ヶ月。手続き状況をご確認ください。', 'ビザ');
+    add('visa-expiry', v.expiry, '【ビザ】在留期限', '在留期限日。更新・変更申請の進捗を必ず確認してください。', 'ビザ');
+  }
+  sortedCards().forEach(function(c, idx){
+    var d = parseDate(c.deadline);
+    if(!d) return;
+    var desc = '企業：' + c.name + '／志望度：' + '★'.repeat(c.motivation) + '／フェーズ：' + c.phase;
+    if(c.memo) desc += '／メモ：' + c.memo;
+    add('card-' + c.id + '-' + idx, d, '【選考】' + c.name + '：' + c.phase, desc, '選考締切');
+  });
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//aijpjobs//Shukatsu Schedule Planner//JA',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:就活選考スケジュール（aijpjobs）',
+    'X-WR-TIMEZONE:Asia/Tokyo'
+  ].concat(events).concat(['END:VCALENDAR']).map(icsFold).join('\r\n') + '\r\n';
+}
+
+/* ---- 初期化 ---- */
+var phaseSelect = document.getElementById('phase');
+PHASES.forEach(function(p){
+  var o = document.createElement('option');
+  o.value = p; o.textContent = p;
+  phaseSelect.appendChild(o);
+});
+load();
+endEdit();
+renderAll();
+
+document.getElementById('visaInput').addEventListener('change', function(e){
+  state.visa = e.target.value;
+  save();
+  renderVisa();
+});
+document.getElementById('cardForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('companyName').value.trim();
+  if(!name){toast('企業名を入力してください');return;}
+  var id = document.getElementById('cardId').value;
+  var item = {
+    id: id || uid(),
+    name: name,
+    motivation: parseInt(document.getElementById('motivation').value, 10) || 1,
+    phase: document.getElementById('phase').value,
+    deadline: document.getElementById('deadline').value,
+    memo: document.getElementById('memo').value.trim()
+  };
+  if(id){
+    state.cards = state.cards.map(function(c){return c.id === id ? item : c;});
+    toast('企業カードを更新しました');
+  } else {
+    state.cards.push(item);
+    toast('企業カードを追加しました');
+  }
+  save(); endEdit(); renderCards();
+});
+document.getElementById('cancelEdit').addEventListener('click', function(){endEdit();});
+document.getElementById('exportIcs').addEventListener('click', function(){
+  var content = buildIcs();
+  var blob = new Blob([content], {type:'text/calendar;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'aijpjobs-shukatsu-schedule.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);}, 1000);
+  var count = (content.match(/BEGIN:VEVENT/g) || []).length;
+  toast(count + '件の予定を .ics で書き出しました');
+});
+document.getElementById('resetAll').addEventListener('click', function(){
+  if(!confirm('保存している設定と企業カードをすべて削除しますか？この操作は取り消せません。')) return;
+  try{localStorage.removeItem(STORE_KEY);}catch(e){}
+  state = {track:'2027', visa:'', cards:[]};
+  endEdit(); renderAll();
+  toast('保存データを消去しました');
+});
+})();
+</script>
+</body>
+</html>
