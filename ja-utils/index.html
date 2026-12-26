@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>就活ユーティリティ｜aijpjobs 無料ツール集</title>
+<meta name="description" content="就活・ビジネス向けの無料ユーティリティ集。敬語＆メール添削チェッカー、選考スケジュール＆留学生ビザ期限逆算プランナー。登録不要・ブラウザ内完結・外部送信ゼロ。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://shukatsu-ai-lab.github.io/ja-utils/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aijpjobs 就活ユーティリティ">
+<meta property="og:title" content="就活ユーティリティ｜aijpjobs 無料ツール集">
+<meta property="og:description" content="登録不要・無料・ブラウザ内完結。敬語＆メール添削と選考スケジュール／ビザ期限逆算の2ツール。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://shukatsu-ai-lab.github.io/ja-utils/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f5bff'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3Ea%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f7fc;--card:#fff;--ink:#182038;--muted:#5b6783;--brand:#2f5bff;--brand-dark:#1e42c9;--line:#e3e8f4;--accent:#0f9d8a;--shadow:0 10px 30px rgba(30,45,90,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,-apple-system,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;text-decoration:none;font-size:1.05rem}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+.header-tag{font-size:.76rem;color:var(--muted);background:#eef2ff;border:1px solid var(--line);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.hero{padding:54px 0 30px;text-align:center}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--brand);background:#eaf0ff;padding:5px 14px;border-radius:999px;margin-bottom:16px}
+h1{margin:0 0 14px;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.35;letter-spacing:-.01em}
+.lead{margin:0 auto;max-width:680px;color:var(--muted);font-size:1rem}
+.privacy{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#e8f8f4;color:#0b6b5f;border:1px solid #bce8df;border-radius:999px;padding:7px 16px;font-size:.82rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:18px 0 34px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;transition:transform .16s ease,box-shadow .16s ease}
+.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(30,45,90,.11)}
+.tool-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:#eaf0ff}
+.tool-icon.green{background:#e6f7f3}
+.tool h2{margin:0;font-size:1.25rem;line-height:1.45}
+.tool p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.73rem;color:#40507a;background:#f1f4fb;border:1px solid var(--line);padding:3px 9px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;font-size:.95rem;transition:background .15s ease}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:#fff;color:var(--brand);border:1px solid #c8d5ff}
+.btn-ghost:hover{background:#f2f6ff}
+.cta{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);margin:0 0 40px}
+.cta h2{margin:0 0 6px;font-size:1.15rem}
+.cta p{margin:0 0 18px;color:var(--muted);font-size:.9rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var(--muted);font-size:.82rem}
+.foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:720px){.hero{padding:36px 0 18px}.grid{grid-template-columns:1fr}.tool{padding:20px}.header-tag{display:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "就活ユーティリティ｜aijpjobs 無料ツール集",
+  "description": "登録不要・ブラウザ内完結の就活向け無料ツール集。敬語＆メール添削チェッカー、選考スケジュール＆留学生ビザ期限逆算プランナー。",
+  "inLanguage": "ja",
+  "hasPart": [
+    {"@type": "WebApplication", "name": "就活・ビジネス敬語＆メール添削チェッカー", "url": "https://shukatsu-ai-lab.github.io/ja-utils/", "applicationCategory": "BusinessApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}},
+    {"@type": "WebApplication", "name": "就活選考スケジュール＆留学生ビザ期限逆算プランナー", "url": "https://www.aijpjobs.com/ja/tools/shukatsu-schedule-planner", "applicationCategory": "BusinessApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="logo" href="./index.html"><span class="logo-mark">a</span><span>aijpjobs 就活ユーティリティ</span></a>
+    <span class="header-tag">無料・登録不要・ブラウザ内完結</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">JOB HUNTING UTILITIES</span>
+    <h1>就活の「書く」「計画する」を、<br>もっと確実に。</h1>
+    <p class="lead">企業ごとのアカウント登録も、外部へのデータ送信も不要です。スマートフォンからすぐ使える、実務でそのまま役立つ2つの無料ツール。</p>
+    <div class="privacy"><span aria-hidden="true">🔒</span> 入力内容はすべてブラウザ内で処理・保存されます</div>
+  </section>
+
+  <section class="grid" aria-label="無料ツール一覧">
+    <article class="tool">
+      <div class="tool-icon" aria-hidden="true">✉️</div>
+      <h2>就活・ビジネス敬語＆メール添削チェッカー</h2>
+      <p>「了解しました」「よろしかったでしょうか」「御社」など、就活メールでよくある誤りをリアルタイムに指摘。該当箇所の理由と推奨表現を表示し、ワンクリックで置換できます。面接日程調整・お礼・内定承諾など6種類の文面テンプレート付き。</p>
+      <div class="tags"><span class="tag">ルールベース即時判定</span><span class="tag">40項目以上のチェック</span><span class="tag">6種類のメール雛形</span><span class="tag">スコア表示</span></div>
+      <a class="btn btn-primary" href="./keigo-email-checker.html">添削チェッカーを開く →</a>
+    </article>
+
+    <article class="tool">
+      <div class="tool-icon green" aria-hidden="true">📅</div>
+      <h2>就活選考スケジュール＆留学生ビザ期限逆算プランナー</h2>
+      <p>卒業年度（2027卒／2028卒／中途・既卒）と在留期限から、ES開始・Webテスト・各面接・内定承諾、そして在留資格変更申請の目安（3ヶ月前）を逆算。企業ごとの選考状況を記録し、締切を .ics カレンダーで一括書き出しできます。</p>
+      <div class="tags"><span class="tag">ビザ期限3ヶ月前逆算</span><span class="tag">企業カード管理</span><span class="tag">.ics 書き出し</span><span class="tag">localStorage 保存</span></div>
+      <a class="btn btn-primary" href="./shukatsu-schedule-planner.html">スケジュールプランナーを開く →</a>
+    </article>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">もっと就活対策をしたい方へ</h2>
+    <p>エントリーシート添削や面接対策など、aijpjobs の無料ツールもご利用いただけます。</p>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="https://www.aijpjobs.com/ja/tools/es?utm_source=tools_hub&amp;utm_medium=web&amp;utm_campaign=ja_utils" rel="noopener">ES 添削ツールを見る →</a>
+      <a class="btn btn-ghost" href="https://www.aijpjobs.com/ja/tools/interview?utm_source=tools_hub&amp;utm_medium=web&amp;utm_campaign=ja_utils" rel="noopener">面接対策ツールを見る →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© aijpjobs 就活ユーティリティ</span>
+    <span>登録不要・広告トラッキングなし・データは端末内のみ</span>
+  </div>
+</footer>
+</body>
+</html>
