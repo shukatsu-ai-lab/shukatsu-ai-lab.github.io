@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>就活・ビジネス敬語＆メール添削チェッカー（無料・登録不要）｜aijpjobs</title>
+<meta name="description" content="就活・ビジネスメールの敬語ミスをリアルタイムに指摘。二重敬語・バイト敬語・誤用を50項目以上のルールでチェックし、ワンクリックで推奨表現に置換。面接お礼・内定承諾など6種類のテンプレート付き。登録不要・ブラウザ内完結。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://shukatsu-ai-lab.github.io/ja-utils/keigo-email-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aijpjobs 就活ユーティリティ">
+<meta property="og:title" content="就活・ビジネス敬語＆メール添削チェッカー（無料・登録不要）">
+<meta property="og:description" content="「了解しました」「よろしかったでしょうか」「御社」など、就活メールのよくある誤りを即時指摘＆ワンクリック置換。6種類のメール雛形付き。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://shukatsu-ai-lab.github.io/ja-utils/keigo-email-checker.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f5bff'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3Ea%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f7fc;--card:#fff;--ink:#182038;--muted:#5b6783;--brand:#2f5bff;--brand-dark:#1e42c9;--line:#e3e8f4;--ok:#0e8f6b;--warn:#c47b00;--bad:#d23f4f;--shadow:0 8px 26px rgba(30,45,90,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,-apple-system,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;text-decoration:none;color:var(--ink);font-size:.98rem}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+.back{font-size:.84rem;text-decoration:none;color:var(--muted);white-space:nowrap}
+.back:hover{color:var(--brand)}
+.hero{padding:34px 0 22px}
+h1{margin:0 0 8px;font-size:clamp(1.45rem,4vw,2.05rem);line-height:1.4}
+.sub{margin:0;color:var(--muted);font-size:.93rem}
+.privacy{display:inline-flex;gap:7px;align-items:center;margin-top:14px;background:#e8f8f4;color:#0b6b5f;border:1px solid #bce8df;border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px}
+.panel h2{margin:0 0 4px;font-size:1.08rem}
+.panel-hint{margin:0 0 14px;color:var(--muted);font-size:.84rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{border:1px solid var(--line);background:#f7f9fe;color:#3a4770;border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:700;cursor:pointer;transition:.15s}
+.pill:hover{border-color:#b9c8ff}
+.pill.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.preview{background:#f8faff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:.88rem;max-height:260px;overflow:auto;margin:0 0 12px;line-height:1.8}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid transparent;padding:9px 15px;font-size:.87rem;font-weight:700;transition:.15s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-line{background:#fff;color:var(--brand);border-color:#c8d5ff}
+.btn-line:hover{background:#f2f6ff}
+.btn-muted{background:#f1f4fb;color:#4b5878;border-color:var(--line)}
+.btn-muted:hover{background:#e7ecf8}
+.statusbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:.9rem}
+.badge.ok{background:#e5f7f0;color:var(--ok);border:1px solid #b8ead9}
+.badge.warn{background:#fff5e0;color:var(--warn);border:1px solid #f6dfae}
+.badge.bad{background:#ffecef;color:var(--bad);border:1px solid #f8c6cd}
+.score{font-weight:800;font-size:1rem}
+.score small{color:var(--muted);font-weight:600;font-size:.8rem}
+.meta{margin-left:auto;color:var(--muted);font-size:.82rem}
+textarea{width:100%;min-height:250px;resize:vertical;border:1px solid #cdd6ec;border-radius:10px;padding:14px 16px;font:inherit;font-size:.95rem;line-height:1.85;color:var(--ink);background:#fdfdff}
+textarea:focus{outline:2px solid #b9c8ff;border-color:var(--brand)}
+.editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.editor-actions .hint{margin-left:auto;color:var(--muted);font-size:.78rem}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{font-size:.76rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#f7f9fe;color:#485679;cursor:pointer;font-weight:700}
+.chip.active{background:#eaf0ff;border-color:#b9c8ff;color:var(--brand)}
+.findings{display:flex;flex-direction:column;gap:10px}
+.finding{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:10px;padding:12px 14px;background:#fff}
+.finding.cat-二重敬語{border-left-color:#7c4dff}
+.finding.cat-バイト敬語{border-left-color:#f08c00}
+.finding.cat-クッション・敬語{border-left-color:#2f5bff}
+.finding.cat-誤用・カジュアル表現{border-left-color:#d23f4f}
+.finding-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.cat{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:6px;background:#f1f4fb;color:#3f4d74}
+.snippet{font-weight:800;background:#fff2f3;color:#b32637;padding:2px 7px;border-radius:5px;font-size:.9rem}
+.arrow{color:var(--muted);font-size:.85rem}
+.fixtext{font-weight:800;color:var(--ok);font-size:.9rem}
+.explain{margin:0;color:#465374;font-size:.85rem}
+.note{margin:5px 0 0;color:#6a7694;font-size:.8rem}
+.finding-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.finding-actions button{padding:6px 11px;font-size:.78rem}
+.btn-fix{background:#e7f7f1;color:#0a7a5b;border:1px solid #bde9d9}
+.btn-fix:hover{background:#d5f1e6}
+.empty{border:1px dashed #bfe3d7;background:#f2fbf7;color:#0b6b5f;border-radius:10px;padding:18px;text-align:center;font-size:.9rem;font-weight:700}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:.93rem}
+.faq p{margin:8px 0 0;color:var(--muted);font-size:.87rem}
+footer{padding:24px 0 36px;color:var(--muted);font-size:.8rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#182038;color:#fff;padding:9px 18px;border-radius:999px;font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+.toast.show{opacity:1}
+@media(max-width:640px){.panel{padding:16px}.meta{margin-left:0;width:100%}.editor-actions .hint{margin-left:0;width:100%}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "就活・ビジネス敬語＆メール添削チェッカー（無料・登録不要）",
+  "url": "https://shukatsu-ai-lab.github.io/ja-utils/keigo-email-checker.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "JavaScript 対応ブラウザ",
+  "description": "就活・ビジネスメールの敬語ミス（二重敬語・バイト敬語・誤用）をルールベースで即時チェックし、推奨表現へのワンクリック置換と6種類のメールテンプレートを提供する無料ツール。",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+  "featureList": ["リアルタイム敬語チェック（50項目以上）", "該当箇所の解説と推奨表現", "ワンクリック置換", "送信OK／要確認／修正推奨スコア", "6種類の就活メールテンプレート", "ブラウザ内完結・外部送信なし"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "入力したメール文は外部に送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。すべての判定・置換はお使いのブラウザ内で完結し、サーバーへ送信されません。アカウント登録も不要です。"}},
+    {"@type": "Question", "name": "どのような誤りを検出できますか？", "acceptedAnswer": {"@type": "Answer", "text": "「了解しました」「ご苦労様です」「おっしゃられる」「拝見させていただく」「よろしかったでしょうか」「こちらになります」「〜の方」「すみません」「大丈夫です」「とんでもないです」「御社（書面）」「ご教授ください」など、二重敬語・バイト敬語・クッション表現・誤用／カジュアル表現の50項目以上をルールベースでチェックします。"}},
+    {"@type": "Question", "name": "スコア100点なら必ず問題ありませんか？", "acceptedAnswer": {"@type": "Answer", "text": "本ツールは定型表現のルールベースによる簡易チェックです。文脈や企業ごとの表記ルールに合致するかは、送信前にご自身で最終確認してください。"}},
+    {"@type": "Question", "name": "テンプレートはそのまま使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "企業名・氏名・日時などの【】部分を差し替えてご利用ください。読み込んだ後も同じチェックが動作します。"}}
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="logo" href="./index.html"><span class="logo-mark">a</span><span>aijpjobs 就活ユーティリティ</span></a>
+    <a class="back" href="./index.html">← ツール一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>就活・ビジネス敬語＆メール添削チェッカー</h1>
+    <p class="sub">入力するたびに、よくある敬語ミス・バイト敬語・書面での誤用をその場で指摘。理由を確認しながら、ワンクリックで推奨表現へ直せます。</p>
+    <div class="privacy"><span aria-hidden="true">🔒</span> 無料・登録不要・入力文はブラウザ内のみ（外部送信ゼロ）</div>
+  </section>
+
+  <section class="panel" aria-labelledby="tpl-title">
+    <h2 id="tpl-title">メールテンプレート（6種類）</h2>
+    <p class="panel-hint">タブを選んで「エディタに読み込む」か、そのままコピーしてお使いください。【】内を差し替えてください。</p>
+    <div class="pills" id="tplPills" role="tablist" aria-label="テンプレート選択"></div>
+    <pre class="preview" id="tplPreview" aria-live="polite"></pre>
+    <div class="btnrow">
+      <button type="button" class="btn-primary" id="tplLoad">エディタに読み込む</button>
+      <button type="button" class="btn-line" id="tplCopy">テンプレートをコピー</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="editor-title">
+    <h2 id="editor-title">メール本文をチェック</h2>
+    <p class="panel-hint">下記に貼り付けると、該当箇所・分類・解説・推奨表現をリアルタイムに表示します。</p>
+    <div class="statusbar">
+      <span class="badge ok" id="badge">送信OK</span>
+      <span class="score" id="score">100 <small>/ 100点</small></span>
+      <span class="meta" id="meta">指摘 0 件 ／ 0 文字</span>
+    </div>
+    <label for="editor" class="panel-hint" style="display:block;margin-bottom:6px;font-weight:700;color:var(--ink)">チェックする本文</label>
+    <textarea id="editor" placeholder="例：お世話になっております。面接の日程は下記のとおりご案内させていただきます。ご都合よろしかったでしょうか。" spellcheck="false"></textarea>
+    <div class="editor-actions">
+      <button type="button" class="btn-primary" id="fixAll">すべての推奨表現に置換</button>
+      <button type="button" class="btn-line" id="copyText">添削後の本文をコピー</button>
+      <button type="button" class="btn-muted" id="clearText">クリア</button>
+      <span class="hint">※ ルールベースの簡易チェックです。最終確認はご自身で行ってください。</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="find-title">
+    <h2 id="find-title">指摘一覧</h2>
+    <p class="panel-hint">気になる項目の「推奨表現に置換」を押すと、該当箇所だけを書き換えます。</p>
+    <div class="filter" id="filters" aria-label="カテゴリ絞り込み"></div>
+    <div class="findings" id="findings"></div>
+  </section>
+
+  <section class="panel faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">よくあるご質問</h2>
+    <details><summary>入力したメール文は外部に送信されますか？</summary><p>いいえ。判定・置換・テンプレート読み込みはすべてブラウザ内で完結し、サーバーへ送信されません。Cookie やアカウント登録も不要です。</p></details>
+    <details><summary>「御社」が指摘されるのはなぜですか？</summary><p>「御社」は会話向けの呼称です。メールや書面では「貴社」が一般的です。電話や対面の会話では「御社」で問題ありませんので、文脈で判断してください。</p></details>
+    <details><summary>「ご教授ください」の指摘について</summary><p>「教授」は相手が教える側の動詞であるため、教えてもらう依頼には「ご教示ください」が適切とされます。業界や社内慣習により「ご教授」が使われる場合もありますが、就活では「ご教示」が無難です。</p></details>
+    <details><summary>スコア100点ならそのまま送信して大丈夫ですか？</summary><p>本ツールは定型の誤用を検出する簡易チェッカーです。宛名・日時・企業名の誤記や、文脈に合わない表現までは判定できません。送信前に必ず内容をご確認ください。</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© aijpjobs 就活ユーティリティ ｜ データは端末内のみ・外部送信ゼロ</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---- ルール定義（50項目 / 4分類） ---- */
+var RULES = [
+  // 二重敬語
+  {id:'ossyarareru', cat:'二重敬語', re:/おっしゃられる/g, fix:'おっしゃる', explain:'「お＋〜る＋れる」で二重敬語になっています。', severity:9},
+  {id:'oyomininarareru', cat:'二重敬語', re:/お読みになられる/g, fix:'お読みになる', explain:'「お〜になる」＋「られる」の二重敬語です。', severity:9},
+  {id:'haikensaseteitadaku', cat:'二重敬語', re:/拝見させていただく/g, fix:'拝見いたします', explain:'謙譲語「拝見」に「させていただく」を重ねた過剰敬語です。', severity:9},
+  {id:'goranninaraseteitadaku', cat:'二重敬語', re:/ご覧にならせていただく/g, fix:'拝見いたします', explain:'尊敬語「ご覧になる」と謙譲語「させていただく」が混在しています。', severity:9},
+  {id:'oiai_sasete', cat:'二重敬語', re:/お伺いさせていただく/g, fix:'お伺いいたします', explain:'謙譲語「お伺いする」に「させていただく」を重ねています。', severity:9},
+  {id:'gokakunin_sasete', cat:'二重敬語', re:/ご確認させていただく/g, fix:'ご確認いたします', explain:'自分から相手に確認を依頼する文脈では「ご確認いたします」で十分です。', severity:8, note:'※「相手の許可を得て自分が確認する」場合のみ「させていただく」が許容されます。'},
+  {id:'gorenraku_sasete', cat:'二重敬語', re:/ご連絡させていただく/g, fix:'ご連絡いたします', explain:'「ご連絡」＋「させていただく」は過剰敬語です。', severity:8},
+  {id:'oshirase_sasete', cat:'二重敬語', re:/お知らせさせていただく/g, fix:'お知らせいたします', explain:'「お知らせする」に「させていただく」を重ねています。', severity:8},
+  {id:'ookuri_sasete', cat:'二重敬語', re:/お送りさせていただく/g, fix:'お送りいたします', explain:'謙譲語「お送りする」＋「させていただく」は二重になります。', severity:8},
+  {id:'gohokoku_sasete', cat:'二重敬語', re:/ご報告させていただく/g, fix:'ご報告いたします', explain:'「ご報告いたします」で丁寧さは十分です。', severity:8},
+  {id:'goannai_sasete', cat:'二重敬語', re:/ご案内させていただく/g, fix:'ご案内いたします', explain:'「ご案内」＋「させていただく」の過剰敬語です。', severity:8},
+  {id:'onegai_sasete', cat:'二重敬語', re:/お願いさせていただく/g, fix:'お願いいたします', explain:'「お願い」と「させていただく」は意味が重複します。', severity:8},
+  {id:'oai_suru_sasete', cat:'二重敬語', re:/お会いさせていただく/g, fix:'お会いいたします', explain:'謙譲語「お会いする」に「させていただく」を重ねています。', severity:8},
+  {id:'gosetsumei_sasete', cat:'二重敬語', re:/ご説明させていただく/g, fix:'ご説明いたします', explain:'「ご説明いたします」が自然なビジネス表現です。', severity:8},
+  {id:'ohanashi_sasete', cat:'二重敬語', re:/お話しさせていただく/g, fix:'お話しいたします', explain:'「お話しする」＋「させていただく」は過剰敬語です。', severity:8},
+  {id:'okaeri_ninarareru', cat:'二重敬語', re:/お帰りになられる/g, fix:'お帰りになる', explain:'尊敬語「お帰りになる」に「られる」を重ねた二重敬語です。', severity:8},
+  {id:'o_ninarareru', cat:'二重敬語', re:/お([\w぀-ヿ一-鿿々]{1,8})になられる/g, fix:'お$1になる', explain:'「お〜になる」と「〜られる」の二重敬語です。', severity:8},
+  {id:'sasete_itadakimasu', cat:'二重敬語', re:/([\w぀-ヿ一-鿿々]{1,10})させて[い頂]ただきます/g, fix:'$1いたします', explain:'「〜させていただく」は、相手の許可を得て自分が行う場合に限られます。多用は過剰敬語になります。', severity:6, note:'※ 許可を要さない通常の業務連絡は「〜いたします」で十分です。'},
+  {id:'sasete_itadaite_orimasu', cat:'二重敬語', re:/([\w぀-ヿ一-鿿々]{1,10})させていただいております/g, fix:'$1しております', explain:'「〜させていただいております」は過剰敬語になりやすい表現です。状態の説明は「〜しております」で十分です。', severity:6},
+
+  // バイト敬語
+  {id:'yoroshikattadesyouka', cat:'バイト敬語', re:/よろしかったでしょうか/g, fix:'よろしいでしょうか', explain:'過去形にすると「以前は良かったが今は違う」という響きになります。現在の確認には「よろしいでしょうか」。', severity:8},
+  {id:'kochira_ni_narimasu', cat:'バイト敬語', re:/こちらになります/g, fix:'こちらでございます', explain:'「〜になります」は状態の変化を表します。現在の状態の案内には「〜でございます」を使います。', severity:7},
+  {id:'daijoubudesu', cat:'バイト敬語', re:/大丈夫です/g, fix:'問題ございません', explain:'依頼への受諾・可否の返答に「大丈夫です」は避け、「問題ございません」「差し支えございません」を使います。', severity:7, note:'※「体調が大丈夫」など本来の意味では不要な置換です。文脈をご確認ください。'},
+  {id:'ni_narimasu', cat:'バイト敬語', re:/([\w぀-ヿ一-鿿々]{1,10})になります/g, fix:'$1でございます', explain:'「〜になります」は「〜へ変わる」という変化の表現です。説明・案内には「〜でございます」が適切です。', severity:5, note:'※「来月から担当になります」など変化を表す場合は正しい用法です。'},
+  {id:'no_hou', cat:'バイト敬語', re:/([\w぀-ヿ一-鿿々]{1,10})のほう/g, fix:'$1', explain:'「〜のほう」は冗長な言い回しです。「〜」とシンプルに表せます。', severity:4},
+  {id:'no_kata', cat:'バイト敬語', re:/([\w぀-ヿ一-鿿々]{1,10})の方/g, fix:'$1', explain:'「〜の方」は冗長表現です。「〜」または状況に応じて「〜者」「〜様」と表現します。', severity:5, note:'※ 例：ご担当の方 → ご担当者／採用ご担当の方 → 採用ご担当者。'},
+  {id:'kudasaimase', cat:'バイト敬語', re:/([\w぀-ヿ一-鿿々]{1,10})してくださいませ/g, fix:'$1してください', explain:'「〜してくださいませ」は過剰に柔らかい接客語です。ビジネスメールでは「〜ください」「〜いただけますと幸いです」が無難です。', severity:5},
+
+  // クッション・敬語
+  {id:'sumimasen', cat:'クッション・敬語', re:/すみません/g, fix:'申し訳ございません', explain:'ビジネスメールでの謝罪・恐縮には「申し訳ございません」「恐れ入ります」が適切です。', severity:5},
+  {id:'suimasen', cat:'クッション・敬語', re:/すいません/g, fix:'申し訳ございません', explain:'「すいません」は口語的です。書面では「申し訳ございません」と書きます。', severity:5},
+  {id:'moshiwake_arimasen', cat:'クッション・敬語', re:/申し訳ありません/g, fix:'申し訳ございません', explain:'就活・対外向けメールでは「ございません」を添えるとより丁寧です。', severity:3},
+  {id:'gomennasai', cat:'クッション・敬語', re:/ごめんなさい/g, fix:'申し訳ございません', explain:'「ごめんなさい」は私的・口語的な謝罪表現です。', severity:7},
+  {id:'gorenraku_kudasai', cat:'クッション・敬語', re:/ご連絡ください/g, fix:'ご連絡いただけますと幸いです', explain:'命令調を避け、依頼の形にすると柔らかく丁寧な印象になります。', severity:4},
+  {id:'otesuu_okakeshimasu', cat:'クッション・敬語', re:/お手数おかけします/g, fix:'お手数をおかけいたします', explain:'助詞「を」と謙譲語「いたします」を添えると、書面にふさわしい丁寧さになります。', severity:3},
+  {id:'shouchi_shimashita', cat:'クッション・敬語', re:/承知しました/g, fix:'承知いたしました', explain:'意味は正しいですが、メールでは「承知いたしました」の方が改まった印象になります。', severity:3},
+  {id:'chotto', cat:'クッション・敬語', re:/ちょっと/g, fix:'少々', explain:'「ちょっと」は口語的です。書面では「少々」または具体的な表現に言い換えます。', severity:4},
+  {id:'ureshii_desu', cat:'クッション・敬語', re:/嬉しいです/g, fix:'大変嬉しく存じます', explain:'素直な感情表現も悪くありませんが、改まった返信では「嬉しく存じます」が無難です。', severity:3},
+
+  // 誤用・カジュアル表現
+  {id:'ryoukai_shimashita', cat:'誤用・カジュアル表現', re:/了解しました/g, fix:'承知いたしました', explain:'「了解」は同等・目下向けの表現で、目上や企業宛てには不適切とされます。', severity:8},
+  {id:'ryoukai_itashimashita', cat:'誤用・カジュアル表現', re:/了解いたしました/g, fix:'承知いたしました', explain:'「いたしました」を添えても「了解」の語感は残ります。「承知いたしました」を使います。', severity:8},
+  {id:'gokurousama_desu', cat:'誤用・カジュアル表現', re:/ご苦労様です/g, fix:'お疲れ様です', explain:'「ご苦労様」は目上から目下へ向ける表現です。相手を労う場合は「お疲れ様です」を使います。', severity:8, note:'※ 社外向けメールの冒頭は「いつもお世話になっております」がより一般的です。'},
+  {id:'gokurousama_deshita', cat:'誤用・カジュアル表現', re:/ご苦労様でした/g, fix:'お疲れ様でした', explain:'「ご苦労様でした」も目下向けの表現です。', severity:8},
+  {id:'naruhodo', cat:'誤用・カジュアル表現', re:/なるほど/g, fix:'おっしゃる通りです／勉強になります', explain:'「なるほど」は会話の相槌で、メールではカジュアルすぎます。共感・学びの表現に言い換えます。', severity:7},
+  {id:'tondemonai_desu', cat:'誤用・カジュアル表現', re:/とんでもないです/g, fix:'とんでもございません', explain:'謙遜・否定の返答には「とんでもございません」が標準的です（※「とんでもない」自体は誤用ではありません）。', severity:6},
+  {id:'onsha', cat:'誤用・カジュアル表現', re:/御社/g, fix:'貴社', explain:'メール・書面では「貴社」、会話（電話・対面）では「御社」を使い分けます。', severity:8, note:'※ 電話や面接の会話を書き起こした文では「御社」が正しい場合があります。'},
+  {id:'sankou_ninarimashita', cat:'誤用・カジュアル表現', re:/参考になりました/g, fix:'大変勉強になりました', explain:'「参考になる」は目上から教わる場面では「評価・採点する」ような響きになり、避けるのが無難です。', severity:6},
+  {id:'onamae_itadai', cat:'誤用・カジュアル表現', re:/お名前を頂戴/g, fix:'お名前をお伺い', explain:'「頂戴」は物を受け取る表現です。名前・情報は「お伺いする」「教えていただく」とします。', severity:7},
+  {id:'gokyouju_kudasai', cat:'誤用・カジュアル表現', re:/ご教授ください/g, fix:'ご教示ください', explain:'「教授」は教える側の行為のため、教えてもらう依頼は「ご教示ください」が適切です。', severity:7, note:'※ 文脈によっては「ご教授」が慣用で使われることもありますが、就活では「ご教示」が安全です。'},
+  {id:'gosonchi', cat:'誤用・カジュアル表現', re:/ご存知/g, fix:'ご存じ', explain:'「存じ」が一般的な表記です。「ご存知でしょうか」→「ご存じでしょうか」。', severity:4},
+  {id:'yoroshiku_onegai_itashimasu', cat:'誤用・カジュアル表現', re:/宜しくお願い致します/g, fix:'よろしくお願いいたします', explain:'「宜しく」は旧字体／誤記気味、「致します」より「いたします」が一般的です。', severity:4},
+  {id:'ok_desu', cat:'誤用・カジュアル表現', re:/(?:OK|オッケー)です/gi, fix:'承知いたしました', explain:'カジュアルすぎる受諾表現です。', severity:8},
+  {id:'ikasete_itadakimasu', cat:'誤用・カジュアル表現', re:/行かせていただきます/g, fix:'伺います', explain:'「行く」の謙譲語は「伺う」です。「行かせていただく」は不自然な敬語になります。', severity:7},
+  {id:'batchiri_desu', cat:'誤用・カジュアル表現', re:/バッチリです/g, fix:'問題ございません', explain:'口語的すぎる表現です。ビジネスでは「問題ございません」「承知いたしました」を使います。', severity:7}
+];
+
+var CATEGORIES = ['二重敬語','バイト敬語','クッション・敬語','誤用・カジュアル表現'];
+var SEVERITY_LABEL = {9:'重要',8:'重要',7:'中',6:'中',5:'中',4:'軽微',3:'軽微'};
+
+/* ---- 就活メールテンプレート（6種類） ---- */
+var TEMPLATES = [
+  {id:'schedule', name:'面接日程調整', body:
+'株式会社○○○○\n採用ご担当者様\n\nいつもお世話になっております。\n○○大学○○学部の○○ ○○と申します。\n\n先日はご連絡をいただき、誠にありがとうございました。\n面接の日程について、下記の候補日よりご選択いただけますと幸いです。\n\n【候補日】\n・○月○日（○） ○時〜\n・○月○日（○） ○時〜\n\nお手数をおかけいたしますが、ご都合をお知らせいただけますと幸いです。\n何卒よろしくお願いいたします。\n\n○○ ○○\n電話番号：090-XXXX-XXXX\nメール：xxxx@example.com'},
+  {id:'thanks', name:'面接お礼', body:
+'株式会社○○○○\n採用ご担当者様\n\nいつもお世話になっております。\n○○大学○○学部の○○ ○○です。\n\n本日は面接のお時間をいただき、誠にありがとうございました。\n貴社の事業内容や○○という点についてお話を伺い、大変勉強になりました。\nお話しいただいた○○という視点は、今後の学びにも活かしてまいります。\n\n選考結果を待ちつつ、引き続きよろしくお願いいたします。\n\n○○ ○○'},
+  {id:'accept', name:'内定承諾', body:
+'株式会社○○○○\n採用ご担当者様\n\nいつもお世話になっております。\n○○大学○○学部の○○ ○○と申します。\n\nこのたびは内定を賜り、誠にありがとうございます。\n貴社からのご連絡を待ち望んでおりました。\n下記のとおり、内定を謹んで承諾いたします。\n\n【入社予定日】○年○月○日\n【所属】○○事業部（予定）\n\n改めて、貴社にて業務に取り組めることを大変嬉しく存じます。\n今後とも何卒よろしくお願い申し上げます。\n\n○○ ○○'},
+  {id:'decline', name:'内定辞退', body:
+'株式会社○○○○\n採用ご担当者様\n\nいつもお世話になっております。\n○○大学○○学部の○○ ○○と申します。\n\nこのたびは内定を賜り、誠にありがとうございました。\n熟考いたしましたが、自身のキャリアを検討した結果、貴社の内定を辞退いたします。\n\nこれまでご丁寧にご対応いただき、ご迷惑をおかけし、心よりお詫び申し上げます。\n貴社での学びを今後に活かしてまいります。\n\n末筆ながら、貴社のますますのご発展をお祈り申し上げます。\n\n○○ ○○'},
+  {id:'obog', name:'OB・OG訪問依頼', body:
+'株式会社○○○○\n○○様\n\n突然のご連絡となり恐縮ですが、○○大学○○学部の○○ ○○と申します。\n貴社でご活躍されている○○様に、業務内容やキャリアについてお伺いできればと存じ、ご連絡いたしました。\n\nお忙しいところ恐れ入りますが、○月○日頃に30分ほどお時間をいただけますでしょうか。\nオンライン・対面いずれでも構いません。\n\nお手数をおかけいたしますが、ご都合をお知らせいただけますと幸いです。\n何卒よろしくお願いいたします。\n\n○○ ○○\nメール：xxxx@example.com'},
+  {id:'status', name:'選考状況確認', body:
+'株式会社○○○○\n採用ご担当者様\n\nいつもお世話になっております。\n○○大学○○学部の○○ ○○と申します。\n\n先日は面接のお時間をいただき、誠にありがとうございました。\nその際に、○月○日までにご連絡いただくとお聞きしておりますが、\n現時点で選考状況をご教示いただけますでしょうか。\n\nお忙しいところ恐縮ですが、何卒よろしくお願いいたします。\n\n○○ ○○'}
+];
+
+var editor = document.getElementById('editor');
+var findingsEl = document.getElementById('findings');
+var filtersEl = document.getElementById('filters');
+var pillsEl = document.getElementById('tplPills');
+var previewEl = document.getElementById('tplPreview');
+var badgeEl = document.getElementById('badge');
+var scoreEl = document.getElementById('score');
+var metaEl = document.getElementById('meta');
+var toastEl = document.getElementById('toast');
+var activeTemplate = TEMPLATES[0].id;
+var activeFilter = 'すべて';
+var toastTimer = null;
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){toastEl.classList.remove('show');}, 1800);
+}
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function computeReplacement(matchedText, rule){
+  var flags = rule.re.flags.replace(/g/g, '');
+  var anchored = new RegExp('^(?:' + rule.re.source + ')$', flags);
+  return matchedText.replace(anchored, rule.fix);
+}
+function lint(text){
+  var raw = [], rule, re, m;
+  for(var i=0;i<RULES.length;i++){
+    rule = RULES[i];
+    re = new RegExp(rule.re.source, rule.re.flags);
+    while((m = re.exec(text)) !== null){
+      if(m[0].length === 0){re.lastIndex++;continue;}
+      raw.push({rule:rule, priority:i, start:m.index, end:m.index+m[0].length, snippet:m[0]});
+      if(raw.length > 400) break;
+    }
+    if(raw.length > 400) break;
+  }
+  raw.sort(function(a,b){
+    return a.start - b.start || (b.end - b.start) - (a.end - a.start) || a.priority - b.priority;
+  });
+  var out = [], lastEnd = -1;
+  for(var j=0;j<raw.length;j++){
+    if(raw[j].start < lastEnd) continue;
+    out.push(raw[j]);
+    lastEnd = raw[j].end;
+  }
+  return out;
+}
+function replaceAllRules(text){
+  var current = text;
+  for(var pass=0;pass<6;pass++){
+    var found = lint(current);
+    if(!found.length) break;
+    var next = current, changed = false;
+    for(var k=found.length-1;k>=0;k--){
+      var f = found[k];
+      var rep = computeReplacement(f.snippet, f.rule);
+      if(rep !== f.snippet){
+        next = next.slice(0, f.start) + rep + next.slice(f.end);
+        changed = true;
+      }
+    }
+    if(!changed || next === current) break;
+    current = next;
+  }
+  return current;
+}
+function copyText(text, doneMsg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(doneMsg);}, function(){fallbackCopy(text, doneMsg);});
+  } else {
+    fallbackCopy(text, doneMsg);
+  }
+}
+function fallbackCopy(text, doneMsg){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{document.execCommand('copy');toast(doneMsg);}catch(e){toast('コピーできませんでした。手動で選択してください。');}
+  document.body.removeChild(ta);
+}
+
+function renderFilters(){
+  var list = ['すべて'].concat(CATEGORIES);
+  filtersEl.innerHTML = '';
+  list.forEach(function(cat){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (activeFilter === cat ? ' active' : '');
+    b.textContent = cat;
+    b.addEventListener('click', function(){activeFilter = cat; renderFilters(); render();});
+    filtersEl.appendChild(b);
+  });
+}
+function renderTemplates(){
+  pillsEl.innerHTML = '';
+  TEMPLATES.forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill' + (activeTemplate === t.id ? ' active' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', activeTemplate === t.id ? 'true' : 'false');
+    b.textContent = t.name;
+    b.addEventListener('click', function(){activeTemplate = t.id; renderTemplates();});
+    pillsEl.appendChild(b);
+  });
+  var current = TEMPLATES.filter(function(t){return t.id === activeTemplate;})[0] || TEMPLATES[0];
+  previewEl.textContent = current.body;
+}
+function render(){
+  var text = editor.value;
+  var found = lint(text);
+  var penalty = found.reduce(function(s,f){return s + f.rule.severity;}, 0);
+  if(text.trim().length > 500) penalty *= 0.8;
+  var score = Math.max(0, Math.min(100, Math.round(100 - penalty)));
+  var badgeText, badgeCls;
+  if(found.length === 0){badgeText = '送信OK'; badgeCls = 'ok';}
+  else if(score >= 80 && found.length <= 3){badgeText = '要確認'; badgeCls = 'warn';}
+  else {badgeText = '修正推奨'; badgeCls = 'bad';}
+  badgeEl.textContent = badgeText;
+  badgeEl.className = 'badge ' + badgeCls;
+  scoreEl.innerHTML = score + ' <small>/ 100点</small>';
+  metaEl.textContent = '指摘 ' + found.length + ' 件 ／ ' + text.length + ' 文字 ／ 判定ルール ' + RULES.length + ' 項目';
+
+  var visible = found.filter(function(f){return activeFilter === 'すべて' || f.rule.cat === activeFilter;});
+  findingsEl.innerHTML = '';
+  if(!text.trim()){
+    var intro = document.createElement('div');
+    intro.className = 'empty';
+    intro.textContent = '上の入力欄にメール本文を貼り付けると、ここに指摘が表示されます。';
+    findingsEl.appendChild(intro);
+    return;
+  }
+  if(found.length === 0){
+    var ok = document.createElement('div');
+    ok.className = 'empty';
+    ok.textContent = '検出された指摘はありません。宛名・日時・企業名などの最終確認を忘れずに送信してください。';
+    findingsEl.appendChild(ok);
+    return;
+  }
+  if(visible.length === 0){
+    var none = document.createElement('div');
+    none.className = 'empty';
+    none.textContent = 'このカテゴリの指摘はありません。';
+    findingsEl.appendChild(none);
+    return;
+  }
+  visible.forEach(function(f){
+    var card = document.createElement('div');
+    card.className = 'finding cat-' + f.rule.cat;
+    var top = document.createElement('div');
+    top.className = 'finding-top';
+    top.innerHTML = '<span class="cat">' + escapeHTML(f.rule.cat) + '</span>' +
+      '<span style="font-size:.75rem;color:var(--muted)">' + (SEVERITY_LABEL[f.rule.severity] || '軽微') + '</span>' +
+      '<span class="snippet">' + escapeHTML(f.snippet) + '</span>' +
+      '<span class="arrow" aria-hidden="true">→</span>' +
+      '<span class="fixtext">' + escapeHTML(computeReplacement(f.snippet, f.rule)) + '</span>';
+    var ex = document.createElement('p');
+    ex.className = 'explain';
+    ex.textContent = f.rule.explain;
+    card.appendChild(top);
+    card.appendChild(ex);
+    if(f.rule.note){
+      var note = document.createElement('p');
+      note.className = 'note';
+      note.textContent = f.rule.note;
+      card.appendChild(note);
+    }
+    var actions = document.createElement('div');
+    actions.className = 'finding-actions';
+    var one = document.createElement('button');
+    one.type = 'button';
+    one.className = 'btn-fix';
+    one.textContent = '推奨表現に置換';
+    one.addEventListener('click', function(){
+      var rep = computeReplacement(f.snippet, f.rule);
+      editor.value = editor.value.slice(0, f.start) + rep + editor.value.slice(f.end);
+      render();
+      toast('置換しました');
+    });
+    actions.appendChild(one);
+    var all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'btn-muted';
+    all.textContent = '同じ表現をすべて置換';
+    all.addEventListener('click', function(){
+      var re = new RegExp(f.rule.re.source, f.rule.re.flags);
+      var before = editor.value;
+      editor.value = before.replace(re, f.rule.fix);
+      render();
+      toast(editor.value === before ? '置換対象はありませんでした' : 'すべて置換しました');
+    });
+    actions.appendChild(all);
+    card.appendChild(actions);
+    findingsEl.appendChild(card);
+  });
+}
+
+document.getElementById('tplLoad').addEventListener('click', function(){
+  var t = TEMPLATES.filter(function(x){return x.id === activeTemplate;})[0];
+  editor.value = t.body;
+  render();
+  editor.scrollIntoView({behavior:'smooth', block:'center'});
+  toast('「' + t.name + '」を読み込みました');
+});
+document.getElementById('tplCopy').addEventListener('click', function(){
+  var t = TEMPLATES.filter(function(x){return x.id === activeTemplate;})[0];
+  copyText(t.body, 'テンプレートをコピーしました');
+});
+document.getElementById('fixAll').addEventListener('click', function(){
+  if(!editor.value.trim()){toast('まず本文を入力してください');return;}
+  var before = editor.value;
+  var next = replaceAllRules(before);
+  editor.value = next;
+  render();
+  toast(next === before ? '置換できる表現はありませんでした' : '推奨表現へ一括置換しました');
+});
+document.getElementById('copyText').addEventListener('click', function(){
+  if(!editor.value.trim()){toast('まず本文を入力してください');return;}
+  copyText(editor.value, '本文をコピーしました');
+});
+document.getElementById('clearText').addEventListener('click', function(){
+  editor.value = '';
+  render();
+  toast('クリアしました');
+});
+editor.addEventListener('input', render);
+
+renderTemplates();
+renderFilters();
+render();
+})();
+</script>
+</body>
+</html>
